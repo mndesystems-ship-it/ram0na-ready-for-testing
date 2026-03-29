@@ -1,0 +1,18 @@
+{
+  "ram0na": "ram0na-request",
+  "id": "req-001",
+  "submitted_at": "2026-03-01T12:00:00Z",
+  "submitter": { "principal": "engineer-alpha" },
+  "action": "TRAIN",
+  "payload": {
+    "workload": { "kind": "ML_TRAINING", "name": "mnist-base" },
+    "artifacts": {
+      "container_image": "ghcr.io/mnde-systems/pytorch:latest",
+      "code_hash": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "dataset_hashes": ["sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"]
+    },
+    "resources": { "cpu_cores": 4, "ram_gb": 16, "gpu": "nvidia-a100", "gpu_count": 1 },
+    "limits": { "max_runtime_minutes": 30, "max_parallelism": 1, "max_retries": 0 },
+    "budget": { "max_usd": 5.0, "currency": "USD", "cost_center": "research-01" }
+  }
+}

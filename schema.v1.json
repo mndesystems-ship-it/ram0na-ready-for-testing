@@ -1,0 +1,153 @@
+{
+  "$id": "https://mnde.systems/schemas/ram0na-request.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ram0na",
+    "id",
+    "submitted_at",
+    "submitter",
+    "action",
+    "payload"
+  ],
+  "properties": {
+    "ram0na": {
+      "const": "ram0na-request"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "submitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal"],
+      "properties": {
+        "principal": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "TRAIN",
+        "EVAL",
+        "SIMULATE"
+      ]
+    },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workload",
+            "artifacts",
+            "resources",
+            "limits",
+            "budget"
+          ],
+          "properties": {
+            "workload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "name"],
+              "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "ML_TRAINING",
+                                "ML_EVALUATION",
+                                "SIMULATION",
+                                "INFERENCE",
+                                "SWEEP",
+                                "AGENT_TASK"
+                              ]
+                            },
+                            "name": { "type": "string", "minLength": 1 },
+                            "risk_assessment_id": { "type": "string" },
+                            "project_id": { "type": "string" },
+                            "is_high_risk": { "type": "boolean" },
+                            "data_classification": { "type": "string", "enum": ["public", "internal", "sensitive", "pii"] }
+                          }
+                        },
+                        "artifacts": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["container_image", "code_hash", "dataset_hashes"],
+                          "properties": {
+                            "container_image": { "type": "string", "minLength": 1 },
+                            "code_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+                            "dataset_hashes": {
+                              "type": "array",
+                              "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+                            },
+                            "cve_score_max": { "type": "number", "minimum": 0, "maximum": 10 },
+                            "is_attested": { "type": "boolean" },
+                            "contains_secrets": { "type": "boolean" },
+                            "is_deprecated_data": { "type": "boolean" }
+                          }
+                        },
+                        "resources": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["cpu_cores", "ram_gb", "gpu", "gpu_count"],
+                          "properties": {
+                            "cpu_cores": { "type": "integer", "minimum": 1 },
+                            "ram_gb": { "type": "integer", "minimum": 1 },
+                            "gpu": { "type": "string", "minLength": 1 },
+                            "gpu_count": { "type": "integer", "minimum": 0 },
+                            "region": { "type": "string" },
+                            "node_exclusive": { "type": "boolean" },
+                            "expected_gpu_utilization": { "type": "number", "minimum": 0, "maximum": 100 }
+                          }
+                        },
+                        "limits": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["max_runtime_minutes", "max_parallelism"],
+                          "properties": {
+                            "max_runtime_minutes": { "type": "integer", "minimum": 1 },
+                            "max_parallelism": { "type": "integer", "minimum": 1 },
+                            "max_retries": { "type": "integer", "minimum": 0 },
+                            "has_convergence_guards": { "type": "boolean" },
+                            "batch_size": { "type": "integer", "minimum": 1 },
+                            "max_tool_calls": { "type": "integer", "minimum": 1 },
+                            "human_in_loop_required": { "type": "boolean" }
+                          }
+                        },
+                
+            "budget": {
+    
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "max_usd",
+                "currency",
+                "cost_center"
+              ],
+              "properties": {
+                "max_usd": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": "string",
+                  "enum": ["USD"]
+                },
+                "cost_center": {
+        
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

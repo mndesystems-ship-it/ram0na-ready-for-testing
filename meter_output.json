@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-03-28T00:00:00Z",
+  "currency": "USD",
+  "per_decision": {
+    "allowed_cost_usd": 0,
+    "prevented_cost_usd": 0
+  },
+  "aggregate": {
+    "per_day_prevented_usd": 0,
+    "per_run_prevented_usd": 0
+  },
+  "status": "awaiting_workload_capture"
+}

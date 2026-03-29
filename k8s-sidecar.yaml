@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-training-workload
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        # MAIN WORKLOAD: ML Training Job
+        - name: training-job
+          image: ghcr.io/mnde-systems/training:latest
+          # Must be configured to call RAM0NA proxy before starting
+          env:
+            - name: RAM0NA_GATEWAY
+              value: "http://localhost:8080/v1/decide"
+
+        # RAM0NA SIDECAR: Hardened Refusal Layer
+        - name: ram0na-authority
+          image: ghcr.io/mnde-systems/ram0na:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: POLICY_PATH
+              value: "/etc/ram0na/policy.json"
+          resources:
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+          securityContext:
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: ram0na-policy-volume
+              mountPath: /etc/ram0na
+              readOnly: true
+            - name: ram0na-audit-volume
+              mountPath: /app/data # Assuming persistent log path
+      
+      volumes:
+        - name: ram0na-policy-volume
+          configMap:
+            name: ram0na-production-policy
+        - name: ram0na-audit-volume
+          emptyDir: {} # Replace with CSI driver for immutable log store

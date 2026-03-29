@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAM0NA Provenance Attestation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attestation_version",
+    "commit_sha",
+    "repo_path",
+    "toolchain",
+    "lockfile_hashes",
+    "artifact_manifest_hash",
+    "build_commands"
+  ],
+  "properties": {
+    "attestation_version": { "type": "string" },
+    "commit_sha": { "type": "string" },
+    "repo_path": { "type": "string" },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node", "npm", "os_build"],
+      "properties": {
+        "node": { "type": "string" },
+        "npm": { "type": "string" },
+        "os_build": { "type": "string" }
+      }
+    },
+    "lockfile_hashes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string" }
+        }
+      }
+    },
+    "artifact_manifest_hash": { "type": "string" },
+    "build_commands": { "type": "array", "items": { "type": "string" } }
+  }
+}

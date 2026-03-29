@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "generated_at": "2026-03-28T00:00:00Z",
+  "contract": {
+    "schema_artifact": "schema.v1.json",
+    "version_header_required": true,
+    "version_header_name": "x-ram0na-api-version",
+    "version_header_value": "v1"
+  },
+  "corpus": {
+    "required_minimum": 1000,
+    "generated": 0
+  },
+  "node_vs_rust": {
+    "status": "not_implemented",
+    "match_percent": 0,
+    "blocking_reason": "The current Rust engine is numeric-rule based and is not feature-equivalent to the JSON request evaluator, so cross-runtime parity cannot be asserted yet."
+  }
+}

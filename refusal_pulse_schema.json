@@ -1,0 +1,33 @@
+{
+  "$id": "https://mnde.systems/schemas/ram0na-refusal-pulse.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAM0NA Refusal Pulse v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ssig", "refusal_metadata"],
+  "properties": {
+    "ssig": {
+      "type": "string",
+      "pattern": "^ram0na_ssig_v1_(global|cohort):[0-9a-f]{64}$"
+    },
+    "refusal_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "policy_version_hash", "timestamp_bucket"],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "timestamp_bucket": {
+          "type": "string",
+          "pattern": "^\d{4}-\d{2}-\d{2}T\d{2}:00:00Z$"
+        }
+      }
+    }
+  }
+}

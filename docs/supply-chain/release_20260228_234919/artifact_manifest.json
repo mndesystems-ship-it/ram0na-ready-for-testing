@@ -1,0 +1,102 @@
+﻿[
+    {
+        "path":  "dist\\audit\\appendOnlyLog.js",
+        "sha256":  "8bc0d793aa725a640eab99bfc2ebf16156761fa3a4ca852c3ab43148c68fcccc",
+        "bytes":  837
+    },
+    {
+        "path":  "dist\\audit\\appendOnlyLog.js.map",
+        "sha256":  "aeb10106a437e2f79e8de8160ba45cd973f76af5159ed7f4e256bbe8878fd24a",
+        "bytes":  1064
+    },
+    {
+        "path":  "dist\\crypto\\hash.js",
+        "sha256":  "5c38ce2c06bc84d6db3138eba3ca218f72d8c8b0d67d28bbd35e539f479af1dd",
+        "bytes":  494
+    },
+    {
+        "path":  "dist\\crypto\\hash.js.map",
+        "sha256":  "f16359f311e1314e1d44c08a57651bee7022505ccbf39781cda0eb9166aa5374",
+        "bytes":  785
+    },
+    {
+        "path":  "dist\\crypto\\sign.js",
+        "sha256":  "685c70fed1ff05ca610859c25c4e2002805e6c1a18159322d2701fe78fd0b8af",
+        "bytes":  3809
+    },
+    {
+        "path":  "dist\\crypto\\sign.js.map",
+        "sha256":  "dcbbcda9c86c081739bbd49063201c5651804ea3048e8dc682df22f3c5d925ac",
+        "bytes":  2628
+    },
+    {
+        "path":  "dist\\decision\\evaluator.js",
+        "sha256":  "fc747a4d075eb577973f7ce70fd5246c5281e78dcfdd58e4ce7ff506de0bfe8c",
+        "bytes":  2178
+    },
+    {
+        "path":  "dist\\decision\\evaluator.js.map",
+        "sha256":  "306036c4ae23bacca5200215a694f8bb54bd25867dfe0632b7461bc7aa0d9ee1",
+        "bytes":  2337
+    },
+    {
+        "path":  "dist\\index.js",
+        "sha256":  "7f89351ea6000d07e2efff45ccae5e0a84ad7a656b45b3271a80df6c51696b30",
+        "bytes":  7121
+    },
+    {
+        "path":  "dist\\index.js.map",
+        "sha256":  "e4e91fd01b519ebbd64bb773594679caab70665de0f4957d5ccf971a35158f47",
+        "bytes":  5853
+    },
+    {
+        "path":  "dist\\schemas\\acrl-request.schema.json",
+        "sha256":  "d7cdcfaf353a7f82e1ec98e6f8330d79e437787f69195d61e7e2d69b4e4f15c8",
+        "bytes":  4166
+    },
+    {
+        "path":  "dist\\schemas\\schema-manifest.json",
+        "sha256":  "c40b19110c287d832f3d78afcc7de4c53d6f08a0579012a610b45e2b51270616",
+        "bytes":  126
+    },
+    {
+        "path":  "dist\\tools\\keygen.js",
+        "sha256":  "e69079a051301ca576d30041df9dc648bb902e56daf0445c4ba785948ffbc417",
+        "bytes":  1075
+    },
+    {
+        "path":  "dist\\tools\\keygen.js.map",
+        "sha256":  "60a776fdd3dd59475fa6cfd3e2da363dfdc5cc784ce25041cf770e64e24ba5e9",
+        "bytes":  1403
+    },
+    {
+        "path":  "dist\\validate\\ajv.js",
+        "sha256":  "aec9c692922c21a53093f0fab00e27fb432797c8d09bd5f4b8a5dc5aff50d6c5",
+        "bytes":  345
+    },
+    {
+        "path":  "dist\\validate\\ajv.js.map",
+        "sha256":  "7aa6766b8538db0d8b59cd62b32943e7df97bea9d1738f35983ab80aa3c120dd",
+        "bytes":  480
+    },
+    {
+        "path":  "dist\\validate\\validatePolicy.js",
+        "sha256":  "c861dff7d6a778a1b1361b8f4457fc5f11d1cc74d98b631f240c2eb6ba5972e9",
+        "bytes":  513
+    },
+    {
+        "path":  "dist\\validate\\validatePolicy.js.map",
+        "sha256":  "f1407a0ba1dcfe5ef3ec94d738ec5ed8cf02abb4351c5496586a2a15cc46d697",
+        "bytes":  677
+    },
+    {
+        "path":  "dist\\validate\\validateRequest.js",
+        "sha256":  "6316386d0066d7064d6ea98dcc116e1e96dd885c5bd17857fd2600b9cfd06b31",
+        "bytes":  517
+    },
+    {
+        "path":  "dist\\validate\\validateRequest.js.map",
+        "sha256":  "18c002b65e1d794fa51a620abe18380619260c31b65fd970b06abffb73d2eeec",
+        "bytes":  679
+    }
+]

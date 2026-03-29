@@ -1,0 +1,66 @@
+{
+  "ram0na": "ram0na-policy",
+  "version": "1.1",
+  "issued_at": "2026-03-12T00:00:00Z",
+  "rules": {
+    "allow": {
+      "actions": [
+        "compute.launch",
+        "TRAIN",
+        "EVAL",
+        "SIMULATE"
+      ],
+      "gpu_types": [
+        "A100",
+        "H100",
+        "nvidia-h100"
+      ],
+      "regions": [
+        "us-east-1",
+        "us-west-2"
+      ],
+      "queues": [
+        "default"
+      ],
+      "images_prefix": [
+        "ghcr.io/mnde-systems/",
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    "deny": {
+      "container_images_exact": []
+    },
+    "budgets": {
+      "max_usd_per_request": 50,
+      "max_runtime_minutes": 120,
+      "max_gpu_count": 2,
+      "max_parallelism": 2
+    },
+    "cost_model": {
+      "usd_per_gpu_hour": {
+        "A100": 4
+      },
+      "usd_per_cpu_hour": 0.25,
+      "usd_per_gb_ram_hour": 0.05
+    }
+  },
+  "verifier": {
+    "mode": "compiled_derived_v1",
+    "entrypoint": "currency_not_usd",
+    "complexity_threshold": 500,
+    "derivation_profile": "ram0na_v1"
+  },
+  "canonicalization_version": "JCS-RFC8785-v1",
+  "allowed_key_ids": [
+    "sha256:7c0899e162d1bd41d7896a0a7438b8ce4372d858677f9e505dd998d7a27201b7"
+  ],
+  "required_signatures": 1,
+  "key_set_version": "keyset-v1",
+  "signatures": [
+    {
+      "key_id": "sha256:7c0899e162d1bd41d7896a0a7438b8ce4372d858677f9e505dd998d7a27201b7",
+      "algorithm": "ed25519",
+      "signature": "W5MV7z8lmb7CjA/6hoRyBoCxE8Ob0kFUkIlQKXaUc5aJYbdb3ra2QjNu9OsEZ9FKcocEjlTGQxz02y6XGoDODA=="
+    }
+  ]
+}

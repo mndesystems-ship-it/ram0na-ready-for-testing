@@ -1,0 +1,45 @@
+{
+  "ram0na": "ram0na-policy",
+  "version": "1.0-verifier-fail-type",
+  "issued_at": "2026-03-11T00:00:00Z",
+  "rules": {
+    "allow": {
+      "actions": ["TRAIN", "EVAL", "SIMULATE"],
+      "gpu_types": ["A100", "H100"],
+      "regions": ["us-east-1", "us-west-2"],
+      "queues": ["default"],
+      "images_prefix": ["ghcr.io/mnde-systems/"]
+    },
+    "deny": {
+      "container_images_exact": []
+    },
+    "budgets": {
+      "max_usd_per_request": 50,
+      "max_runtime_minutes": 120,
+      "max_gpu_count": 2,
+      "max_parallelism": 2
+    },
+    "cost_model": {
+      "usd_per_gpu_hour": {
+        "A100": 4.0,
+        "H100": 8.0
+      }
+    }
+  },
+  "verifier": {
+    "entrypoint": "broken_budget_guard",
+    "nodes": [
+      {
+        "id": "broken_budget_guard",
+        "condition": {
+          "kind": "compare",
+          "left": { "source": "request", "path": "payload.budget.max_usd" },
+          "op": "lte",
+          "right": { "kind": "literal", "value": "50" }
+        },
+        "on_true": { "kind": "decision", "allow": true, "reason": "POLICY_ALLOW" },
+        "on_false": { "kind": "decision", "allow": false, "reason": "BUDGET_EXCEEDED" }
+      }
+    ]
+  }
+}

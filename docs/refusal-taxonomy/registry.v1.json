@@ -1,0 +1,173 @@
+{
+  "taxonomy_version": "1.0.0",
+  "status": "frozen",
+  "id_policy": {
+    "numeric_ranges": {
+      "startup": "1000-1999",
+      "request_schema": "2000-2999",
+      "policy": "3000-3999",
+      "runtime_integrity": "4000-4999"
+    },
+    "string_format": "UPPER_SNAKE_CASE",
+    "append_only": true,
+    "semantic_immutability": true
+  },
+  "refusals": [
+    {
+      "numeric_code": 1001,
+      "string_id": "POLICY_PATH_NOT_DEFINED",
+      "layer": "startup",
+      "trigger": "POLICY_PATH env var missing",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 1002,
+      "string_id": "POLICY_MISSING",
+      "layer": "startup",
+      "trigger": "POLICY_PATH points to missing file",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 1003,
+      "string_id": "POLICY_SIGNATURE_INVALID",
+      "layer": "startup",
+      "trigger": "policy signature missing, malformed, or verification fails",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 1004,
+      "string_id": "POLICY_INVALID",
+      "layer": "startup",
+      "trigger": "policy structure invalid for required startup checks",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 1101,
+      "string_id": "PORT_NOT_EXPLICITLY_DEFINED",
+      "layer": "startup",
+      "trigger": "PORT env var missing",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 1102,
+      "string_id": "PORT_INVALID",
+      "layer": "startup",
+      "trigger": "PORT not an integer in 1..65535",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 1201,
+      "string_id": "PORT_EADDRINUSE",
+      "layer": "startup",
+      "trigger": "bind failure due to occupied port",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 4001,
+      "string_id": "SCHEMA_INTEGRITY_CHECK_FAILED",
+      "layer": "runtime_integrity",
+      "trigger": "runtime schema hash differs from signed/expected manifest",
+      "process_exit_code": 1
+    },
+    {
+      "numeric_code": 2001,
+      "string_id": "ERR_REQUEST_SCHEMA",
+      "layer": "request_schema",
+      "trigger": "incoming request fails schema validation",
+      "process_exit_code": 0,
+      "http_status": 400
+    },
+    {
+      "numeric_code": 3001,
+      "string_id": "ACTION_NOT_ALLOWED",
+      "layer": "policy",
+      "trigger": "requested action not in policy allow-list",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3002,
+      "string_id": "CONTAINER_IMAGE_DENIED",
+      "layer": "policy",
+      "trigger": "container image in explicit deny-list",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3003,
+      "string_id": "CONTAINER_IMAGE_NOT_ALLOWED",
+      "layer": "policy",
+      "trigger": "container image does not match allow-list prefixes",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3004,
+      "string_id": "GPU_TYPE_NOT_ALLOWED",
+      "layer": "policy",
+      "trigger": "requested GPU type not in policy allow-list",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3005,
+      "string_id": "GPU_COUNT_EXCEEDS_POLICY",
+      "layer": "policy",
+      "trigger": "requested GPU count exceeds policy max",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3006,
+      "string_id": "REGION_NOT_ALLOWED",
+      "layer": "policy",
+      "trigger": "requested region not in policy allow-list",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3007,
+      "string_id": "QUEUE_NOT_ALLOWED",
+      "layer": "policy",
+      "trigger": "requested queue not in policy allow-list",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3008,
+      "string_id": "RUNTIME_LIMIT_EXCEEDED",
+      "layer": "policy",
+      "trigger": "requested max runtime exceeds policy max",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3009,
+      "string_id": "PARALLELISM_LIMIT_EXCEEDED",
+      "layer": "policy",
+      "trigger": "requested parallelism exceeds policy max",
+      "process_exit_code": 0,
+      "http_status": 200
+    },
+    {
+      "numeric_code": 3010,
+      "string_id": "BUDGET_EXCEEDED",
+      "layer": "policy",
+      "trigger": "requested budget exceeds policy max",
+      "process_exit_code": 0,
+      "http_status": 200
+    }
+  ],
+  "exit_code_map": {
+    "startup_refusal": 1,
+    "runtime_integrity_refusal": 1,
+    "request_schema_refusal": 0,
+    "policy_refusal": 0
+  },
+  "compatibility_rules": {
+    "existing_ids_semantics_immutable": true,
+    "new_ids_append_only": true,
+    "breaking_change_requires_major_taxonomy_version": true,
+    "deprecated_ids_must_include_replacement": true
+  }
+}

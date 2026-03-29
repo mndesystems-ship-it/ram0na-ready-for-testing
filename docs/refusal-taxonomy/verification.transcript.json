@@ -1,0 +1,7 @@
+{
+  "file": "registry.v1.json",
+  "sha256": "be32a55b7468c47d5cc61f9a4cdbe8310ecc66bfb89f8cdd8b1ece5e782fd28b",
+  "signature_file": "registry.v1.sig.b64",
+  "signature_valid": true,
+  "verified_at": "2026-03-01T03:55:14.987Z"
+}

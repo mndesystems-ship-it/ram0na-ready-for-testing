@@ -1,0 +1,17 @@
+{
+  "bundle_version": "1.0.0",
+  "status": "active",
+  "keys": [
+    {
+      "key_id": "TRUST_ROOT_PUBKEY_V1",
+      "algorithm": "ed25519",
+      "public_key_path": "data/keys/ed25519-public.pem",
+      "fingerprint_spki_sha256": "sha256:ff11d707c4c64750423bdcfd036d7e4107a9cf962bd9c420bbab971015efa166"
+    }
+  ],
+  "rules": {
+    "multiple_keys_allowed": false,
+    "fallback_allowed": false,
+    "auto_rotation_allowed": false
+  }
+}

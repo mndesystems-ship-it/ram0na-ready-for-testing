@@ -1,0 +1,21 @@
+﻿{
+    "attestation_version":  "1.0.0",
+    "commit_sha":  "",
+    "repo_path":  "C:\\Users\\hanna\\acrl\\acrl",
+    "toolchain":  {
+                      "node":  "v24.12.0",
+                      "npm":  "11.6.2",
+                      "os_build":  "19045"
+                  },
+    "lockfile_hashes":  [
+                            {
+                                "path":  "package-lock.json",
+                                "sha256":  "85868c19b69be29461a94077b9cbfb0c166438d82ff77cb5b1d0f7f52ec05b52"
+                            }
+                        ],
+    "artifact_manifest_hash":  "sha256:0270c688034df184eac317809e596d5721554b03941830797e1dbe4799d2c318",
+    "build_commands":  [
+                           "Remove-Item dist -Recurse -Force",
+                           "npm run build"
+                       ]
+}
